@@ -2,12 +2,12 @@
 
 import { motion, useSpring, useMotionValue, useMotionTemplate } from "framer-motion";
 import { useRef, type MouseEvent } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import MomentsCarousel from "@/components/MomentsCarousel";
 import FadeImage from "@/components/FadeImage";
 import Globe from "@/components/Globe";
 import PastTrips from "@/components/PastTrips";
+import TripCard from "@/components/TripCard";
+import { trips } from "@/lib/trips";
 import { TelegramIcon, InstagramIcon } from "@/components/icons";
 
 function HeroBackground() {
@@ -41,65 +41,6 @@ const socials = [
   { href: "https://instagram.com/g.zov", label: "@g.zov", icon: InstagramIcon },
 ];
 
-type TripStatus = "open" | "closed" | "development" | "soon";
-
-const trips: {
-  slug: string;
-  country: string;
-  title: string;
-  subtitle: string;
-  dates: string;
-  duration: string;
-  price: string;
-  image?: string;
-  tags: string[];
-  status: TripStatus;
-}[] = [
-  {
-    slug: "yunnan",
-    country: "Китай · Юньнань",
-    title: "Рапс, Рис и Туман",
-    subtitle: "Лопин + Юаньян + Цзяньшуй",
-    dates: "6–14 марта 2027",
-    duration: "9 дней",
-    price: "Уточняется",
-    image: "/yunnan-luoping-peaks.jpg",
-    tags: ["Рапсовые поля", "Рисовые террасы", "Рассветы", "Тур-разведка"],
-    status: "open",
-  },
-  {
-    slug: "indonesia",
-    country: "Индонезия",
-    title: "Неизведанная Индонезия",
-    subtitle: "Бали + Ява + Комодо",
-    dates: "Зима 2026",
-    duration: "—",
-    price: "Уточняется",
-    image: "/travel-indonesia-komodo-padar.jpg",
-    tags: ["Острова", "Джунгли", "Снорклинг", "Комьюнити"],
-    status: "development",
-  },
-  {
-    slug: "australia",
-    country: "Австралия",
-    title: "Австралийское лето",
-    subtitle: "Сидней + Мельбурн",
-    dates: "Зима – весна 2027",
-    duration: "—",
-    price: "Уточняется",
-    image: "/travel-australia-twelve-apostles-1.jpg",
-    tags: ["Пляжи", "Мегаполисы", "Дикая природа", "Комьюнити"],
-    status: "soon",
-  },
-];
-
-const statusConfig = {
-  open: { badge: "Набор открыт", pulse: true, cta: "Подробнее →", linkable: true },
-  closed: { badge: "Набор закрыт", pulse: false, cta: "Мест нет", linkable: true },
-  development: { badge: "В разработке", pulse: false, cta: "Скоро", linkable: false },
-  soon: { badge: "Скоро", pulse: false, cta: "Скоро", linkable: false },
-} as const;
-
 const reviews = [
   {
     text: "Путешествовал с Гошей по Европе. Это тот человек, который всегда найдёт интересное место, классную локацию или необычный маршрут. С ним невозможно заскучать.",
@@ -121,137 +62,6 @@ const reviews = [
 // Positive bottom margin pre-triggers reveal animations before the element is actually
 // scrolled into view, so content is already settled by the time it's visible (no pop-in).
 const vp = { once: true, margin: "0px 0px 150px 0px" } as const;
-
-function TripCard({
-  trip,
-  index,
-}: {
-  trip: (typeof trips)[number];
-  index: number;
-}) {
-  const cfg = statusConfig[trip.status];
-  const cardRef = useRef<HTMLDivElement>(null);
-  const rotateX = useSpring(0, { stiffness: 150, damping: 15 });
-  const rotateY = useSpring(0, { stiffness: 150, damping: 15 });
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rotateY.set(px * 8);
-    rotateX.set(-py * 8);
-  }
-
-  function handleMouseLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
-  }
-
-  const cardClassName = `group h-full flex flex-col glass rounded-3xl overflow-hidden transition-[border-color] duration-300 ${cfg.linkable ? "hover:border-[#c8102e]/30 cursor-pointer" : "cursor-default opacity-80"}`;
-
-  const cardContent = (
-    <>
-      <div className="relative h-52 md:h-64 shrink-0 overflow-hidden">
-        <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-          {trip.image ? (
-            <FadeImage
-              src={trip.image}
-              alt={trip.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          ) : (
-            // Нет фото — «пейзаж» из градиентов: рапс, террасы, туман
-            <div className="absolute inset-0 bg-[#14140f]">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,rgba(212,168,67,0.45),transparent)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_100%,rgba(90,160,90,0.3),transparent)]" />
-              <div
-                className="absolute inset-0 opacity-25"
-                style={{ backgroundImage: "repeating-radial-gradient(ellipse 140% 60% at 50% 130%, transparent 0 14px, rgba(212,168,67,0.9) 14px 15px)" }}
-              />
-              <span className="absolute inset-0 flex items-center justify-center text-6xl md:text-7xl drop-shadow-[0_0_30px_rgba(212,168,67,0.5)]">🌼</span>
-            </div>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/80 via-transparent to-transparent" />
-        </div>
-
-        <div className="absolute top-3 left-3">
-          {trip.status === "open" ? (
-            <span className="glass-red text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-pulse" />
-              {cfg.badge}
-            </span>
-          ) : trip.status === "closed" ? (
-            <span className="glass text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5 text-[#f5f0e8]/60">
-              <span className="text-[10px]">🔒</span>
-              {cfg.badge}
-            </span>
-          ) : (
-            <span className="glass text-xs font-semibold px-3 py-1 rounded-full text-[#f5f0e8]/50">
-              {cfg.badge}
-            </span>
-          )}
-        </div>
-
-        <div className="absolute bottom-3 left-4">
-          <p className="text-xs text-[#f5f0e8]/50 uppercase tracking-widest">{trip.country}</p>
-        </div>
-      </div>
-
-      <div className="p-5 flex-1 flex flex-col">
-        <h3 className="text-lg font-bold text-[#f5f0e8] mb-1">{trip.title}</h3>
-        <p className="text-sm text-[#f5f0e8]/50 mb-4">{trip.subtitle} · {trip.dates}</p>
-
-        <div className="flex flex-wrap gap-2 mb-5">
-          {trip.tags.map(tag => (
-            <span key={tag} className="text-xs px-2.5 py-1 rounded-full bg-[#c8102e]/10 text-[#f5f0e8]/60 border border-[#c8102e]/15">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center justify-between">
-          <div>
-            <p className="text-xs text-[#f5f0e8]/40 uppercase tracking-widest">Стоимость</p>
-            <p className="text-xl font-bold text-[#d4a843]">{trip.price}</p>
-          </div>
-          {trip.status === "open" ? (
-            <div className="glass-red px-4 py-2 rounded-full text-sm font-medium text-[#f5f0e8] group-hover:bg-[#c8102e]/20 transition-colors duration-300">
-              {cfg.cta}
-            </div>
-          ) : (
-            <div className="glass px-4 py-2 rounded-full text-sm text-[#f5f0e8]/40">
-              {cfg.cta}
-            </div>
-          )}
-        </div>
-      </div>
-    </>
-  );
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-      initial={{ clipPath: "inset(0 0 100% 0)", opacity: 0 }}
-      whileInView={{ clipPath: "inset(0 0 0% 0)", opacity: 1 }}
-      viewport={vp}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {cfg.linkable ? (
-        <Link href={`/${trip.slug}`} className={cardClassName}>
-          {cardContent}
-        </Link>
-      ) : (
-        <div className={cardClassName}>{cardContent}</div>
-      )}
-    </motion.div>
-  );
-}
 
 function ReviewCard({ review, index }: { review: (typeof reviews)[number]; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -300,7 +110,7 @@ function ReviewCard({ review, index }: { review: (typeof reviews)[number]; index
         </div>
       </div>
 
-      <div className="relative z-10 text-3xl text-[#c8102e]/20 font-serif leading-none select-none">"</div>
+      <div className="relative z-10 text-3xl text-[#c8102e]/20 font-serif leading-none select-none">&ldquo;</div>
       <p className="relative z-10 text-[#f5f0e8]/70 leading-relaxed text-sm flex-1">{review.text}</p>
     </motion.div>
   );

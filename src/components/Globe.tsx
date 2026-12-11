@@ -13,7 +13,7 @@ const TILT = 0.36;
 const PING_DURATION = 950;
 
 // Deterministic Fibonacci-sphere point cloud. Every 4th point is marked "visited" —
-// roughly the same ~1-in-4 ratio as 49 of the world's ~195 countries.
+// roughly the same ~1-in-4 ratio as 50 of the world's ~195 countries.
 const TOTAL = 220;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 const spherePoints = Array.from({ length: TOTAL }, (_, i) => {
@@ -389,7 +389,7 @@ export default function Globe() {
           </motion.div>
 
           <div className="absolute inset-0 z-20">
-            <Scene progress={scrollYProgress} fadeIn={[0, 0.08]} fadeOut={[0.25, 0.32]} countWindow={[0.02, 0.22]} value={49} suffix="+" kicker="Стран" label="я увидел своими глазами" />
+            <Scene progress={scrollYProgress} fadeIn={[0, 0.08]} fadeOut={[0.25, 0.32]} countWindow={[0.02, 0.22]} value={50} suffix="" kicker="Стран" label="я увидел своими глазами" />
             <Scene progress={scrollYProgress} fadeIn={[0.34, 0.41]} fadeOut={[0.58, 0.65]} countWindow={[0.36, 0.55]} value={5} suffix=" лет" kicker="В дороге" label="без остановок, без шаблонных туров" />
             <Scene progress={scrollYProgress} fadeIn={[0.67, 0.74]} fadeOut={[0.82, 0.87]} countWindow={[0.69, 0.8]} value={100} suffix="+" kicker="Перелётов" label="чтобы быть там, где стоит быть" />
             <Scene progress={scrollYProgress} fadeIn={[0.82, 0.88]} fadeOut={[0.999, 1]} label="Я знаю, куда стоит ехать — и с кем." />

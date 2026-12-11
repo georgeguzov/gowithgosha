@@ -107,7 +107,7 @@ export default function Hero() {
           {[
             { value: "9", label: "дней" },
             { value: "2", label: "города" },
-            { value: "49+", label: "стран\nГоши" },
+            { value: "50", label: "стран\nГоши" },
           ].map((stat, i) => (
             <div key={i} className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-[#d4a843]">{stat.value}</div>

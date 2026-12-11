@@ -413,8 +413,6 @@ const cards: Card[] = [
   },
 ];
 
-const vp = { once: true, margin: "-60px" } as const;
-
 export default function Preparation() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });

@@ -8,7 +8,14 @@ export const yunnan = {
   dates: "6–14 марта 2027",
   datesShort: "6–14 марта",
   cover: "/yunnan-luoping-peaks.jpg",
+  // TODO(Гоша): цена в USD — подставь число, и везде появится «от $X» вместо «Уточняется».
+  priceFrom: null as number | null,
+  // Места в группе. null = счётчик скрыт.
+  seats: { total: 8, left: 4 } as { total: number; left: number } | null,
 };
+
+const fmtUsd = (n: number) => "$" + n.toLocaleString("ru-RU").replace(/\s/g, "\u2009");
+export const yunnanPriceLabel = yunnan.priceFrom ? `от ${fmtUsd(yunnan.priceFrom)}` : "Уточняется";
 
 export const yunnanGallery = [
   {
@@ -208,6 +215,6 @@ export const yunnanFaqs: FaqItem[] = [
   },
   {
     q: "Сколько человек в группе?",
-    a: "Небольшая группа — как и во всех моих турах. Больше свободы, больше общения и ощущение поездки с друзьями, а не в составе туристического потока.",
+    a: "Небольшая группа — до 8 человек, как и во всех моих турах. Больше свободы, больше общения и ощущение поездки с друзьями, а не в составе туристического потока.",
   },
 ];

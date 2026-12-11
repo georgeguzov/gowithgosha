@@ -2,9 +2,10 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { yunnan } from "@/lib/yunnan";
+import { yunnan, yunnanPriceLabel } from "@/lib/yunnan";
+import SeatsMeter from "@/components/SeatsMeter";
 
-// TODO: уточнить цену и состав «включено» — в программе их пока нет.
+// TODO: уточнить состав «включено» — в программе его пока нет. Цена и места — в src/lib/yunnan.ts.
 const included = [
   "Проживание 8 ночей: Куньмин, Лопин, Юаньян (гостевой дом у террас), Цзяньшуй",
   "Встреча в аэропорту Куньмина и трансфер в отель",
@@ -40,11 +41,13 @@ export default function YunnanPricing() {
         >
           <p className="text-[#c8102e] text-sm font-semibold uppercase tracking-[0.3em] mb-4">Стоимость</p>
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-4">
-            {yunnan.title}&nbsp;— <span className="gradient-text whitespace-nowrap">уточняется</span>
+            {yunnan.title}&nbsp;— <span className="gradient-text whitespace-nowrap">{yunnan.priceFrom ? yunnanPriceLabel : "уточняется"}</span>
           </h2>
           <p className="text-[#f5f0e8]/50 max-w-xl mx-auto">
-            Маршрут, отели, переезды и все основные активности организуем мы. Оставьте заявку — пришлю точную
-            стоимость и условия брони первым.
+            Маршрут, отели, переезды и все основные активности организуем мы.{" "}
+            {yunnan.priceFrom
+              ? "Оставьте заявку — пришлю условия брони и ответы на вопросы."
+              : "Оставьте заявку — пришлю точную стоимость и условия брони первым."}
           </p>
         </motion.div>
 
@@ -119,6 +122,9 @@ export default function YunnanPricing() {
                   </p>
                 </div>
               </div>
+              {yunnan.seats && (
+                <SeatsMeter total={yunnan.seats.total} left={yunnan.seats.left} className="border-t border-white/[0.08] pt-4" />
+              )}
             </motion.div>
           </div>
         </div>
