@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 type State = "idle" | "loading" | "success" | "error";
 
-export default function ContactForm() {
+export default function ContactForm({ tripLabel = "Китай" }: { tripLabel?: string }) {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [comment, setComment] = useState("");
@@ -20,7 +20,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, contact, comment, website, tripLabel: "Китай" }),
+        body: JSON.stringify({ name, contact, comment, website, tripLabel }),
       });
 
       if (!res.ok) throw new Error();

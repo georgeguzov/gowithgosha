@@ -51,10 +51,22 @@ const trips: {
   dates: string;
   duration: string;
   price: string;
-  image: string;
+  image?: string;
   tags: string[];
   status: TripStatus;
 }[] = [
+  {
+    slug: "yunnan",
+    country: "Китай · Юньнань",
+    title: "Рапс, Рис и Туман",
+    subtitle: "Лопин + Юаньян + Цзяньшуй",
+    dates: "6–14 марта 2027",
+    duration: "9 дней",
+    price: "Уточняется",
+    image: "/yunnan-luoping-peaks.jpg",
+    tags: ["Рапсовые поля", "Рисовые террасы", "Рассветы", "Тур-разведка"],
+    status: "open",
+  },
   {
     slug: "indonesia",
     country: "Индонезия",
@@ -142,13 +154,26 @@ function TripCard({
     <>
       <div className="relative h-52 md:h-64 shrink-0 overflow-hidden">
         <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-          <FadeImage
-            src={trip.image}
-            alt={trip.title}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
+          {trip.image ? (
+            <FadeImage
+              src={trip.image}
+              alt={trip.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          ) : (
+            // Нет фото — «пейзаж» из градиентов: рапс, террасы, туман
+            <div className="absolute inset-0 bg-[#14140f]">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_0%,rgba(212,168,67,0.45),transparent)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_100%,rgba(90,160,90,0.3),transparent)]" />
+              <div
+                className="absolute inset-0 opacity-25"
+                style={{ backgroundImage: "repeating-radial-gradient(ellipse 140% 60% at 50% 130%, transparent 0 14px, rgba(212,168,67,0.9) 14px 15px)" }}
+              />
+              <span className="absolute inset-0 flex items-center justify-center text-6xl md:text-7xl drop-shadow-[0_0_30px_rgba(212,168,67,0.5)]">🌼</span>
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/80 via-transparent to-transparent" />
         </div>
 

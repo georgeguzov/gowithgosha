@@ -3,23 +3,38 @@
 import { useEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const stops = [
-  { name: "Чэнду", lat: 30.5728, lng: 104.0668, day: "Дни 1–4", desc: "Панды, хот-пот, шоу смены лиц" },
-  { name: "Дуцзянъянь", lat: 31.0037, lng: 103.6419, day: "День 4", desc: "Горные пейзажи, бирюзовая вода" },
-  { name: "Чунцин", lat: 29.5630, lng: 106.5516, day: "Дни 5–9", desc: "Киберпанк, Hongyadong, ночная жизнь" },
-  { name: "Three Natural Bridges", lat: 29.3256, lng: 107.7553, day: "День 7", desc: "Природные арки, каньоны, водопады" },
-];
+export type MapStop = { name: string; lat: number; lng: number; day: string; desc: string; main?: boolean };
+export type MapLabel = { text: string; at: [number, number] };
+export type TripMapData = {
+  stops: MapStop[];
+  route: [number, number][];
+  center: [number, number];
+  zoom: number;
+  labels?: MapLabel[];
+};
 
-const route = [
-  [30.5728, 104.0668],
-  [31.0037, 103.6419],
-  [30.5728, 104.0668],
-  [29.5630, 106.5516],
-  [29.3256, 107.7553],
-  [29.5630, 106.5516],
-] as [number, number][];
+const china: TripMapData = {
+  stops: [
+    { name: "Чэнду", lat: 30.5728, lng: 104.0668, day: "Дни 1–4", desc: "Панды, хот-пот, шоу смены лиц", main: true },
+    { name: "Дуцзянъянь", lat: 31.0037, lng: 103.6419, day: "День 4", desc: "Горные пейзажи, бирюзовая вода" },
+    { name: "Чунцин", lat: 29.5630, lng: 106.5516, day: "Дни 5–9", desc: "Киберпанк, Hongyadong, ночная жизнь", main: true },
+    { name: "Three Natural Bridges", lat: 29.3256, lng: 107.7553, day: "День 7", desc: "Природные арки, каньоны, водопады" },
+  ],
+  route: [
+    [30.5728, 104.0668],
+    [31.0037, 103.6419],
+    [30.5728, 104.0668],
+    [29.5630, 106.5516],
+    [29.3256, 107.7553],
+    [29.5630, 106.5516],
+  ],
+  center: [30.1, 105.8],
+  zoom: 7,
+  labels: [{ text: "🚄 скоростной поезд", at: [30.07, 105.28] }],
+};
 
-export default function TripMap() {
+export default function TripMap({ data = china }: { data?: TripMapData }) {
+  const { stops, route, center, zoom, labels = [] } = data;
   const sectionRef = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const inView = useInView(sectionRef, { once: true, margin: "-80px" });
@@ -37,8 +52,8 @@ export default function TripMap() {
       if (cancelled || !mapRef.current) return;
 
       const map = L.map(mapRef.current, {
-        center: [30.1, 105.8],
-        zoom: 7,
+        center,
+        zoom,
         zoomControl: false,
         scrollWheelZoom: false,
         attributionControl: false,
@@ -46,10 +61,10 @@ export default function TripMap() {
 
       mapInstance.current = map;
 
-      L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-        { subdomains: "abcd", maxZoom: 19 }
-      ).addTo(map);
+      // CARTO basemaps now require an API key — Esri dark gray works without one.
+      const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
+      L.tileLayer(`${esri}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16 }).addTo(map);
+      L.tileLayer(`${esri}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16 }).addTo(map);
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
@@ -78,8 +93,7 @@ export default function TripMap() {
         });
 
       stops.forEach((stop, i) => {
-        const isMain = i === 0 || i === 2;
-        L.marker([stop.lat, stop.lng], { icon: makeIcon(isMain) })
+        L.marker([stop.lat, stop.lng], { icon: makeIcon(!!stop.main) })
           .addTo(map)
           .bindTooltip(
             `<div style="background:#1a1a24;border:1px solid rgba(200,16,46,0.3);border-radius:8px;padding:8px 12px;color:#f5f0e8;font-size:12px;line-height:1.5;min-width:140px">
@@ -96,16 +110,19 @@ export default function TripMap() {
           );
       });
 
-      // Train label on route midpoint
-      const trainLabel = L.divIcon({
-        className: "",
-        html: `<div style="background:rgba(26,26,36,0.85);border:1px solid rgba(212,168,67,0.4);border-radius:20px;padding:3px 10px;color:#d4a843;font-size:11px;white-space:nowrap">🚄 скоростной поезд</div>`,
-        iconAnchor: [65, 10],
+      // Transport labels along the route
+      labels.forEach((label) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div style="background:rgba(26,26,36,0.85);border:1px solid rgba(212,168,67,0.4);border-radius:20px;padding:3px 10px;color:#d4a843;font-size:11px;white-space:nowrap">${label.text}</div>`,
+          iconAnchor: [65, 10],
+        });
+        L.marker(label.at, { icon, interactive: false }).addTo(map);
       });
-      L.marker([30.07, 105.28], { icon: trainLabel, interactive: false }).addTo(map);
     })();
 
     return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
   return (
@@ -135,7 +152,7 @@ export default function TripMap() {
         >
           {stops.map((stop, i) => (
             <div key={i} className="flex items-center gap-2 text-sm text-[#f5f0e8]/60">
-              <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${i === 0 || i === 2 ? "bg-[#c8102e] shadow-[0_0_6px_#c8102e]" : "bg-[#d4a843] shadow-[0_0_6px_#d4a843]"}`} />
+              <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${stop.main ? "bg-[#c8102e] shadow-[0_0_6px_#c8102e]" : "bg-[#d4a843] shadow-[0_0_6px_#d4a843]"}`} />
               <span className="text-[#f5f0e8]/80 font-medium">{stop.name}</span>
               <span className="text-[#f5f0e8]/35">{stop.day}</span>
             </div>
@@ -153,7 +170,7 @@ export default function TripMap() {
           <div ref={mapRef} style={{ width: "100%", height: "100%" }} />
         </motion.div>
 
-        <p className="mt-4 text-center text-xs text-[#f5f0e8]/25">© CartoDB · OpenStreetMap contributors</p>
+        <p className="mt-4 text-center text-xs text-[#f5f0e8]/25">Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors</p>
       </div>
     </section>
   );

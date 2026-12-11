@@ -121,7 +121,7 @@ function PastTripCard({ trip }: { trip: PastTrip }) {
           ))}
         </div>
 
-        {trip.film ? (
+        {trip.film && (
           <button
             onClick={() => setFilmOpen(true)}
             className="relative z-20 mb-4 flex items-center gap-4 rounded-2xl glass-red px-4 py-3 text-left hover:bg-[#c8102e]/15 transition-colors"
@@ -132,14 +132,6 @@ function PastTripCard({ trip }: { trip: PastTrip }) {
               <span className="block text-xs text-[#f5f0e8]/50">Как это было{trip.film.duration && ` · ${trip.film.duration}`}</span>
             </span>
           </button>
-        ) : (
-          <div className="mb-4 flex items-center gap-4 rounded-2xl border border-dashed border-white/10 px-4 py-3">
-            <span className="w-11 h-11 rounded-full border border-white/10 flex items-center justify-center text-lg shrink-0">🎬</span>
-            <span>
-              <span className="block text-sm font-medium text-[#f5f0e8]/70">Фильм о поездке</span>
-              <span className="block text-xs text-[#f5f0e8]/35">Монтируем — скоро здесь</span>
-            </span>
-          </div>
         )}
 
         <div className="mt-auto pt-3 flex items-center justify-between gap-4">

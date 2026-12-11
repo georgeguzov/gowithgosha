@@ -42,7 +42,7 @@ export default function TripRecap({ slug }: { slug: string }) {
           </div>
         </motion.div>
 
-        {film ? (
+        {film && (
           <motion.button
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -61,17 +61,6 @@ export default function TripRecap({ slug }: { slug: string }) {
               {film.duration && <span className="block text-sm text-white/60">{film.duration}</span>}
             </span>
           </motion.button>
-        ) : (
-          <div className="rounded-3xl border border-dashed border-white/10 px-6 py-8 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <span className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center text-2xl shrink-0">🎬</span>
-            <div className="flex-1">
-              <p className="font-semibold text-[#f5f0e8]/80">Монтируем фильм о поездке</p>
-              <p className="text-sm text-[#f5f0e8]/40">Скоро здесь появится короткометражка и живые отзывы участников.</p>
-            </div>
-            <a href="#contact" className="glass-red px-5 py-2.5 rounded-full text-sm font-medium text-[#f5f0e8] hover:bg-[#c8102e]/20 transition-colors whitespace-nowrap">
-              Хочу в следующий →
-            </a>
-          </div>
         )}
 
         {reviews.length > 0 && (

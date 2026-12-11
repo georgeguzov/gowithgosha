@@ -3,7 +3,9 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 
-const faqs = [
+export type FaqItem = { q: string; a: string };
+
+const chinaFaqs: FaqItem[] = [
   {
     q: "Для кого этот тур?",
     a: "Для тех, кто хочет увидеть Китай не через призму стандартных экскурсий, а через атмосферу городов, еду, вечерние прогулки, красивые локации и живое общение. Здесь нет «автобуса с флажком» и скучных лекций — только насыщенное путешествие в небольшой компании людей, которым близок такой же вайб: открытость, любопытство и любовь к приключениям.",
@@ -34,7 +36,7 @@ const faqs = [
   },
 ];
 
-export default function FAQ() {
+export default function FAQ({ faqs = chinaFaqs }: { faqs?: FaqItem[] }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [open, setOpen] = useState<number | null>(null);

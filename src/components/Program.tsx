@@ -4,7 +4,17 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import Image from "next/image";
 
-const days = [
+export type ProgramDay = {
+  day: number;
+  emoji: string;
+  title: string;
+  city: string;
+  image?: string;
+  desc: string;
+  highlights: string[];
+};
+
+const chinaDays: ProgramDay[] = [
   {
     day: 1,
     emoji: "🇨🇳",
@@ -89,7 +99,7 @@ const days = [
 ];
 
 function DayCard({ d, open, onToggle }: {
-  d: typeof days[0]; open: boolean; onToggle: () => void;
+  d: ProgramDay; open: boolean; onToggle: () => void;
 }) {
   return (
     <motion.div
@@ -123,7 +133,7 @@ function DayCard({ d, open, onToggle }: {
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.35, ease: "easeInOut" }}
               >
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                <div className={`mt-4 grid grid-cols-1 gap-4 items-start ${d.image ? "sm:grid-cols-2" : ""}`}>
                   <div>
                     <p className="text-[#f5f0e8]/60 text-sm leading-relaxed whitespace-pre-line mb-4">{d.desc}</p>
                     <div className="flex flex-wrap gap-2">
@@ -134,15 +144,17 @@ function DayCard({ d, open, onToggle }: {
                       ))}
                     </div>
                   </div>
-                  <div className="relative h-44 sm:h-52 rounded-xl overflow-hidden shrink-0">
-                    <Image
-                      src={d.image}
-                      alt={d.title}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, 300px"
-                    />
-                  </div>
+                  {d.image && (
+                    <div className="relative h-44 sm:h-52 rounded-xl overflow-hidden shrink-0">
+                      <Image
+                        src={d.image}
+                        alt={d.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, 300px"
+                      />
+                    </div>
+                  )}
                 </div>
               </motion.div>
             )}
@@ -161,7 +173,7 @@ function DayCard({ d, open, onToggle }: {
   );
 }
 
-export default function Program() {
+export default function Program({ days = chinaDays }: { days?: ProgramDay[] }) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [openDay, setOpenDay] = useState<number | null>(null);
@@ -173,7 +185,7 @@ export default function Program() {
       {/* Preload day images at real size so they're instant when a day is opened */}
       {inView && (
         <div className="hidden">
-          {days.map(d => (
+          {days.map(d => d.image && (
             <Image key={d.day} src={d.image} alt="" width={300} height={208} loading="eager" />
           ))}
         </div>
@@ -188,7 +200,7 @@ export default function Program() {
         >
           <p className="text-[#c8102e] text-sm font-semibold uppercase tracking-[0.3em] mb-4">Программа</p>
           <h2 className="text-4xl md:text-6xl font-bold">
-            9 дней <span className="gradient-text">впечатлений</span>
+            {days.length} дней <span className="gradient-text">впечатлений</span>
           </h2>
           <p className="mt-4 text-[#f5f0e8]/50">Нажми на день, чтобы узнать подробности</p>
         </motion.div>
