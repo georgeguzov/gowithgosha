@@ -29,10 +29,9 @@ export const yunnanGallery = [
     days: "дни 2–4",
     photos: [
       { src: "/IMG_1107.PNG", label: "Рапс с высоты, Лопин", tall: true },
-      { src: "/IMG_1100.PNG", label: "Рапсовые поля, Лопин" },
       { src: "/IMG_1108.PNG", label: "Водопады Цзюлун" },
       { src: "/IMG_1109.PNG", label: "Смотровая Цзиньцзыфэн" },
-      { src: "/IMG_1111.PNG", label: "Путник среди рапса" },
+      { src: "/IMG_1110.PNG", label: "Дорога сквозь рапс", wide: true },
     ],
   },
   {
@@ -40,11 +39,11 @@ export const yunnanGallery = [
     days: "дни 4–7",
     photos: [
       { src: "/IMG_1210.JPG", label: "Рассвет над террасами", tall: true },
+      { src: "/IMG_1211.JPG", label: "Аэрофото, Юаньян" },
+      { src: "/IMG_1212.JPG", label: "Закат над террасами", objPos: "top" },
       { src: "/IMG_1117.PNG", label: "Золотой закат, Юаньян" },
-      { src: "/IMG_1103.PNG", label: "Аэрофото, Юаньян" },
-      { src: "/IMG_1098.PNG", label: "Деревня хани в террасах" },
-      { src: "/IMG_1099.PNG", label: "Восход над горами" },
-      { src: "/IMG_1123.PNG", label: "Крестьяне на террасах" },
+      { src: "/IMG_1118.PNG", label: "Храм в горах" },
+      { src: "/IMG_1123.PNG", label: "Крестьяне на террасах", wide: true },
     ],
   },
   {
@@ -53,7 +52,6 @@ export const yunnanGallery = [
     photos: [
       { src: "/IMG_1133.PNG", label: "Старый город Цзяньшуй", wide: true },
       { src: "/IMG_1129.PNG", label: "Мост Шуанлун" },
-      { src: "/IMG_1216.PNG", label: "Лунные ворота, Цзяньшуй" },
       { src: "/IMG_1128.PNG", label: "Улица старого города" },
       { src: "/IMG_1132.PNG", label: "Ворота с фонарями" },
       { src: "/IMG_1131.JPG", label: "Старый город, Цзяньшуй" },
