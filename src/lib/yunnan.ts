@@ -39,16 +39,12 @@ export const yunnanGallery = [
     title: "Юаньян",
     days: "дни 4–7",
     photos: [
-      { src: "/yunnan-duoyishu-dawn.jpg", label: "Duoyishu, Yuanyang" },
-      { src: "/yunnan-yuanyang-fog.jpg", label: "Yuanyang, Yunnan" },
-      { src: "/yunnan-azheke.jpg", label: "Azheke village" },
-      { src: "/yunnan-hani-house.jpg", label: "Hani mushroom house" },
-      { src: "/yunnan-buffaloes.jpg", label: "Yuanyang, Yunnan" },
-      { src: "/yunnan-laohuzui-sunset.jpg", label: "Laohuzui, Yuanyang" },
       { src: "/IMG_1210.JPG", label: "Рассвет над террасами", tall: true },
       { src: "/IMG_1211.JPG", label: "Аэрофото, Юаньян" },
-      { src: "/IMG_1212.JPG", label: "Розовый закат, Юаньян" },
+      { src: "/IMG_1212.JPG", label: "Закат над террасами" },
+      { src: "/IMG_1203.PNG", label: "Деревня в террасах" },
       { src: "/IMG_1204.PNG", label: "Зимние террасы" },
+      { src: "/IMG_1205.PNG", label: "Летние террасы" },
     ],
   },
   {
@@ -57,10 +53,9 @@ export const yunnanGallery = [
     photos: [
       { src: "/yunnan-shuanglong-bridge.jpg", label: "Shuanglong Bridge", wide: true },
       { src: "/yunnan-jianshui-garden.jpg", label: "Zhu Family Garden" },
-      { src: "/yunnan-jianshui-moon-gate.jpg", label: "Zhu Family Garden" },
+      { src: "/IMG_1216.PNG", label: "Лунные ворота, Цзяньшуй" },
       { src: "/yunnan-tuanshan-gate.jpg", label: "Tuanshan village" },
       { src: "/yunnan-confucius-temple.jpg", label: "Confucian Temple, Jianshui" },
-      { src: "/IMG_1216.PNG", label: "Лунные ворота, Цзяньшуй" },
     ],
   },
 ];
