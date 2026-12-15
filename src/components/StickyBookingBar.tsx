@@ -14,8 +14,8 @@ export default function StickyBookingBar() {
       style={{ opacity }}
     >
       <motion.div
-        className="pointer-events-auto bg-[#0a0a0f]/95 backdrop-blur-xl border-t border-white/[0.08] px-4 py-3"
-        style={{ y: translateY }}
+        className="pointer-events-auto bg-[#0a0a0f]/95 backdrop-blur-xl border-t border-white/[0.08] px-4 pt-3"
+        style={{ y: translateY, paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
       >
         <div className="max-w-6xl mx-auto flex items-center gap-3 sm:gap-6">
           <div className="hidden sm:block flex-1 min-w-0">
