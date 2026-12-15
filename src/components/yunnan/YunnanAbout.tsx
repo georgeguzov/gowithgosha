@@ -15,12 +15,12 @@ const stops = [
 ];
 
 const features = [
-  { img: "/yunnan-luoping-field.jpg", kicker: "Сезон", title: "Рапс в цвету, террасы в воде", desc: "Начало марта — то самое время, когда видно и то и другое.", span: "md:col-span-2" },
-  { img: "/yunnan-laohuzui-sunset.jpg", kicker: "Свет", title: "Рассветы и закаты", desc: "Туман над Цзиньцзифэн, облака ниже Дуоишу, золото Лаохуцзуй.", span: "" },
+  { img: "/IMG_1100.PNG", kicker: "Сезон", title: "Рапс в цвету, террасы в воде", desc: "Начало марта — то самое время, когда видно и то и другое.", span: "md:col-span-2" },
+  { img: "/IMG_1099.PNG", kicker: "Свет", title: "Рассветы и закаты", desc: "Туман над Цзиньцзифэн, облака ниже Дуоишу, золото Лаохуцзуй.", span: "" },
   { img: "/yunnan-shilin.jpg", kicker: "ЮНЕСКО ×2", title: "Каменный лес и террасы хани", desc: "Террасам больше 1300 лет.", span: "" },
-  { img: "/yunnan-hani-house.jpg", kicker: "Люди", title: "Живые деревни", desc: "«Грибные» дома хани, буйволы на межах, рынки и пасеки среди полей.", span: "md:col-span-2" },
+  { img: "/IMG_1102.PNG", kicker: "Люди", title: "Живые деревни", desc: "«Грибные» дома хани, буйволы на межах, рынки и пасеки среди полей.", span: "md:col-span-2" },
   { img: "/yunnan-kunming-noodles.jpg", kicker: "Вкус", title: "Юньнань на вкус", desc: "Лапша «через мост», кухня хани, рапсовый мёд, тофу на углях.", span: "md:col-span-2" },
-  { img: "/yunnan-luoping-hiker.jpg", kicker: "Кадры", title: "Фото, за которые не стыдно", desc: "Каждая точка — в своё лучшее время дня.", span: "" },
+  { img: "/IMG_1118.PNG", kicker: "Кадры", title: "Фото, за которые не стыдно", desc: "Каждая точка — в своё лучшее время дня.", span: "" },
 ];
 
 const vp = { once: true, margin: "0px 0px -60px 0px" } as const;

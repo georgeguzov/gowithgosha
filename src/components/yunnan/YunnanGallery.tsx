@@ -45,7 +45,7 @@ export default function YunnanGallery() {
                     alt={photo.label}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
-                    style={"objPos" in photo && photo.objPos ? { objectPosition: photo.objPos } : undefined}
+                    style={"objPos" in photo && photo.objPos ? { objectPosition: photo.objPos as string } : undefined}
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
