@@ -18,6 +18,13 @@ export const yunnanPriceLabel = yunnan.priceFrom ? `от ${fmtUsd(yunnan.priceFr
 
 export const yunnanGallery = [
   {
+    title: "Куньмин",
+    days: "день 1",
+    photos: [
+      { src: "/IMG_1213.PNG", label: "Парк Цуйху, Куньмин", wide: true },
+    ],
+  },
+  {
     title: "Лопин",
     days: "дни 2–4",
     photos: [
@@ -38,6 +45,10 @@ export const yunnanGallery = [
       { src: "/yunnan-hani-house.jpg", label: "Hani mushroom house" },
       { src: "/yunnan-buffaloes.jpg", label: "Yuanyang, Yunnan" },
       { src: "/yunnan-laohuzui-sunset.jpg", label: "Laohuzui, Yuanyang" },
+      { src: "/IMG_1210.JPG", label: "Рассвет над террасами", tall: true },
+      { src: "/IMG_1211.JPG", label: "Аэрофото, Юаньян" },
+      { src: "/IMG_1212.JPG", label: "Розовый закат, Юаньян" },
+      { src: "/IMG_1204.PNG", label: "Зимние террасы" },
     ],
   },
   {
@@ -49,6 +60,7 @@ export const yunnanGallery = [
       { src: "/yunnan-jianshui-moon-gate.jpg", label: "Zhu Family Garden" },
       { src: "/yunnan-tuanshan-gate.jpg", label: "Tuanshan village" },
       { src: "/yunnan-confucius-temple.jpg", label: "Confucian Temple, Jianshui" },
+      { src: "/IMG_1216.PNG", label: "Лунные ворота, Цзяньшуй" },
     ],
   },
 ];
