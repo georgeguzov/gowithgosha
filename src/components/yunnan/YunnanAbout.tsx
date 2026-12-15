@@ -6,11 +6,11 @@ import FadeImage from "@/components/FadeImage";
 
 // Маршрут: ночёвки = луны; переезд к следующей точке — иконка на линии
 const stops = [
-  { name: "Куньмин", nights: 1, img: "/yunnan-kunming-noodles.jpg", note: "старт", next: "🚐" },
+  { name: "Куньмин", nights: 1, img: "/куньмин.jpg", note: "старт", next: "🚐" },
   { name: "Каменный лес", nights: 0, img: "/yunnan-shilin.jpg", note: "по пути", next: "🚐" },
-  { name: "Лопин", nights: 2, img: "/yunnan-luoping-field.jpg", note: "рапс", next: "🚐" },
-  { name: "Юаньян", nights: 3, img: "/yunnan-duoyishu-dawn.jpg", note: "террасы", next: "🚐" },
-  { name: "Цзяньшуй", nights: 2, img: "/yunnan-shuanglong-bridge.jpg", note: "старый город", next: "🚄" },
+  { name: "Лопин", nights: 2, img: "/лопин.jpg", note: "рапс", next: "🚐" },
+  { name: "Юаньян", nights: 3, img: "/юаньян.jpg", note: "террасы", next: "🚐" },
+  { name: "Цзяньшуй", nights: 2, img: "/цзяньшуй.jpg", note: "старый город", next: "🚄" },
   { name: "Куньмин", nights: 0, img: null, note: "финиш", next: null },
 ];
 
