@@ -163,7 +163,7 @@ function InfoTiles() {
         <div className="flex-1">
           <p className="text-[11px] text-[#f5f0e8]/40 uppercase tracking-widest">Нагрузка</p>
           <div className="flex items-center gap-3">
-            <p className="text-lg font-bold text-[#f5f0e8]">Лёгкая</p>
+            <p className="text-lg font-bold text-[#f5f0e8]">Умеренная</p>
             <div className="flex items-end gap-1">
               {[0, 1, 2].map((b) => (
                 <motion.span
@@ -178,7 +178,7 @@ function InfoTiles() {
               ))}
             </div>
           </div>
-          <p className="text-xs text-[#f5f0e8]/45">Ранние подъёмы и пеший спуск по террасам</p>
+          <p className="text-xs text-[#f5f0e8]/45">Ранние выезды ради рассветов, прогулки по деревням, пеший спуск по рисовым террасам</p>
         </div>
       </motion.div>
     </div>
@@ -251,11 +251,12 @@ export default function YunnanAbout() {
           <div>
             <p className="text-[#d4a843] text-sm font-semibold uppercase tracking-[0.3em] mb-2">Это тур-разведка</p>
             <p className="text-base md:text-lg text-[#f5f0e8]/85 leading-relaxed">
-              Мы впервые проходим маршрут и собираем его вместе с первой группой. Программа может немного
-              меняться на месте: из-за погоды, цветения рапса и того, как пойдёт день.
+              Мы впервые проводим этот маршрут в таком формате и собираем первую группу путешественников.
+              Основные точки, логистика и программа планируются заранее.
             </p>
             <p className="mt-3 text-[#f5f0e8]/55">
-              Зато вы увидите Юньнань <span className="text-[#d4a843] font-semibold">раньше, чем маршрут станет готовым продуктом</span>.
+              При этом некоторые детали могут корректироваться в зависимости от погоды, состояния дорог, сезонности цветения и местных условий — зато вы увидите Юньнань{" "}
+              <span className="text-[#d4a843] font-semibold">раньше, чем маршрут станет готовым продуктом</span>.
             </p>
           </div>
         </motion.div>

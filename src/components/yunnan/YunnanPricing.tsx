@@ -2,10 +2,10 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import { yunnan, yunnanPriceLabel } from "@/lib/yunnan";
 import SeatsMeter from "@/components/SeatsMeter";
 
-// TODO: уточнить состав «включено» — в программе его пока нет. Цена и места — в src/lib/yunnan.ts.
 const included = [
   "Проживание 8 ночей: Куньмин, Лопин, Юаньян (гостевой дом у террас), Цзяньшуй",
   "Встреча в аэропорту Куньмина и трансфер в отель",
@@ -14,7 +14,8 @@ const included = [
   "Входные билеты по программе",
   "Поезд по узкоколейке к мосту Двух драконов",
   "Приветственный и прощальный ужины",
-  "Автор тура рядом на всём маршруте",
+  "Сопровождение двух организаторов на протяжении путешествия",
+  "Мы снимаем на фотоаппарат — фотографии и контент-съёмка в подарок",
 ];
 
 const notIncluded = [
@@ -46,8 +47,8 @@ export default function YunnanPricing() {
           <p className="text-[#f5f0e8]/50 max-w-xl mx-auto">
             Маршрут, отели, переезды и все основные активности организуем мы.{" "}
             {yunnan.priceFrom
-              ? "Оставьте заявку — пришлю условия брони и ответы на вопросы."
-              : "Оставьте заявку — пришлю точную стоимость и условия брони первым."}
+              ? "Оставьте заявку — пришлём условия брони и ответы на вопросы."
+              : "Оставьте заявку — пришлём точную стоимость и условия брони первым."}
           </p>
         </motion.div>
 
@@ -133,7 +134,7 @@ export default function YunnanPricing() {
           initial={{ y: 30 }}
           animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-center"
+          className="text-center mb-10"
         >
           <a
             href="#contact"
@@ -142,6 +143,34 @@ export default function YunnanPricing() {
             <span className="relative z-10">Забронировать место →</span>
             <div className="absolute inset-0 bg-gradient-to-r from-[#c8102e] to-[#ff3355] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
+        </motion.div>
+
+        {/* Yulia card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.65 }}
+          className="glass rounded-3xl p-7 flex flex-col sm:flex-row gap-6 items-center sm:items-start"
+        >
+          <div className="relative w-20 h-20 rounded-full overflow-hidden shrink-0 ring-2 ring-[#d4a843]/40">
+            <Image src="/юля.jpg" alt="Юля" fill className="object-cover object-top" sizes="80px" />
+          </div>
+          <div className="text-center sm:text-left">
+            <p className="text-xs text-[#c8102e] uppercase tracking-widest font-semibold mb-1">Турлидер</p>
+            <h3 className="text-xl font-bold text-[#f5f0e8] mb-2">С нами едет Юля</h3>
+            <p className="text-sm text-[#f5f0e8]/70 leading-relaxed max-w-xl">
+              Юля побывала в 31 стране, работает вожатой в лагерях и увлекается фотографией.
+              Благодаря опыту работы с людьми она умеет создавать атмосферу, в которой незнакомые
+              быстро становятся одной командой — находят общий язык и начинают дружить.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 justify-center sm:justify-start">
+              {["31 страна", "Вожатый", "Фотограф", "Создаёт вайб"].map((tag) => (
+                <span key={tag} className="text-xs border border-[#d4a843]/30 text-[#d4a843]/70 rounded-full px-3 py-1">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

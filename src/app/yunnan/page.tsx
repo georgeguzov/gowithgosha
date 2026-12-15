@@ -3,10 +3,12 @@ import YunnanHero from "@/components/yunnan/YunnanHero";
 import YunnanAbout from "@/components/yunnan/YunnanAbout";
 import YunnanGallery from "@/components/yunnan/YunnanGallery";
 import YunnanPricing from "@/components/yunnan/YunnanPricing";
+import YuliaGuide from "@/components/yunnan/YuliaGuide";
 import Ticker from "@/components/Ticker";
 import Program from "@/components/Program";
 import TripMap from "@/components/TripMap";
 import Guide from "@/components/Guide";
+import TripStory from "@/components/TripStory";
 import Preparation from "@/components/Preparation";
 import FAQ from "@/components/FAQ";
 import ContactForm from "@/components/ContactForm";
@@ -49,6 +51,8 @@ export default function YunnanPage() {
       <ContactForm tripLabel="Юньнань" />
       <Preparation />
       <Guide />
+      <YuliaGuide />
+      <TripStory />
       <Footer route={yunnan.route} dates={yunnan.dates} />
     </main>
   );
