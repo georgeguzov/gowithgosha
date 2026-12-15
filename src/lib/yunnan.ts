@@ -10,7 +10,7 @@ export const yunnan = {
   cover: "/IMG_1117.PNG",
   priceFrom: 1890 as number | null,
   // Места в группе. null = счётчик скрыт.
-  seats: { total: 8, left: 4 } as { total: number; left: number } | null,
+  seats: { total: 6, left: 4 } as { total: number; left: number } | null,
 };
 
 const fmtUsd = (n: number) => "$" + n.toLocaleString("ru-RU").replace(/\s/g, "\u2009");
@@ -226,6 +226,6 @@ export const yunnanFaqs: FaqItem[] = [
   },
   {
     q: "Сколько человек в группе?",
-    a: "Небольшая группа — до 8 человек, как и во всех моих турах. Больше свободы, больше общения и ощущение поездки с друзьями, а не в составе туристического потока.",
+    a: "Небольшая группа — до 6 человек, как и во всех моих турах. Больше свободы, больше общения и ощущение поездки с друзьями, а не в составе туристического потока.",
   },
 ];

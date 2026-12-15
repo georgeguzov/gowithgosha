@@ -24,7 +24,7 @@ export default function StickyBookingBar() {
           </div>
 
           {yunnan.seats && (
-            <div className="flex items-center gap-1.5 whitespace-nowrap">
+            <div className="hidden sm:flex items-center gap-1.5 whitespace-nowrap">
               <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-pulse shrink-0" />
               <span className="text-xs sm:text-sm text-[#f5f0e8]/60">
                 Осталось{" "}
