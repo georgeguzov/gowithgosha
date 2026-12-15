@@ -5,15 +5,16 @@ import { useRef } from "react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-// Inline styles required: Tailwind JIT can't detect grid props from dynamic class strings
-const photos: { src: string; alt: string; style: CSSProperties }[] = [
-  { src: "/IMG_1114.JPG",                    alt: "Наша группа",                       style: { gridColumn: "1",          gridRow: "1 / span 2" } },
-  { src: "/чунцин-ночной-3.jpg",             alt: "Чунцин ночью",                      style: { gridColumn: "2",          gridRow: "1" } },
-  { src: "/ченду-5.jpg",                     alt: "Ченду, старый город",               style: { gridColumn: "3",          gridRow: "1" } },
-  { src: "/IMG_7741.JPG",                    alt: "Вместе в путешествии",              style: { gridColumn: "2 / span 2", gridRow: "2" } },
-  { src: "/ченду-2.jpg",                     alt: "Ченду",                             style: { gridColumn: "1",          gridRow: "3" } },
-  { src: "/чунцин-поезд-через-здание.jpg",   alt: "Чунцин — поезд через здание",       style: { gridColumn: "2",          gridRow: "3" } },
-  { src: "/IMG_1214.PNG",                    alt: "Чунцин, круглый дом",               style: { gridColumn: "3",          gridRow: "3" } },
+// Inline styles required: Tailwind JIT can't detect grid props from dynamic class strings.
+// objectPosition set per-photo to keep faces visible after object-cover crop.
+const photos: { src: string; alt: string; style: CSSProperties; objPos?: string }[] = [
+  { src: "/юля3.jpg",                        alt: "Группа в лесу",                     style: { gridColumn: "1",          gridRow: "1 / span 2" }, objPos: "center 65%" },
+  { src: "/group-neon-street.jpg",           alt: "Ночная прогулка, Чунцин",           style: { gridColumn: "2",          gridRow: "1" },           objPos: "center 40%" },
+  { src: "/group-chongqing-raffles.jpg",     alt: "Небоскрёбы Чунцина",               style: { gridColumn: "3",          gridRow: "1" },           objPos: "center 55%" },
+  { src: "/group-chongqing-night.jpg",       alt: "Вся группа, Чунцин ночью",          style: { gridColumn: "2 / span 2", gridRow: "2" },           objPos: "center 60%" },
+  { src: "/group-wulong-stairs.jpg",         alt: "Ущелье Улун",                       style: { gridColumn: "1",          gridRow: "3" },           objPos: "center 50%" },
+  { src: "/group-chongqing-hongyadong.jpg",  alt: "Хунъяэдун, Чунцин",                style: { gridColumn: "2",          gridRow: "3" },           objPos: "center 50%" },
+  { src: "/IMG_1114.JPG",                    alt: "Наша группа",                       style: { gridColumn: "3",          gridRow: "3" },           objPos: "center 55%" },
 ];
 
 export default function TripStory() {
@@ -73,6 +74,7 @@ export default function TripStory() {
                 alt={photo.alt}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
+                style={photo.objPos ? { objectPosition: photo.objPos } : undefined}
                 sizes="33vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -95,6 +97,7 @@ export default function TripStory() {
                 alt={photo.alt}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110"
+                style={photo.objPos ? { objectPosition: photo.objPos } : undefined}
                 sizes="50vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

@@ -26,10 +26,16 @@ export default function YunnanGallery() {
             </motion.div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3 auto-rows-[180px] md:auto-rows-[240px]">
-              {group.photos.map((photo, i) => (
+              {group.photos.map((photo, i) => {
+                const isSolo = group.photos.length === 1;
+                const isTall = "tall" in photo && photo.tall;
+                const isWide = !isSolo && "wide" in photo && photo.wide;
+                const colSpan = isSolo ? "col-span-2 md:col-span-3" : isWide ? "col-span-2" : "";
+                const rowSpan = isTall ? "row-span-2" : "";
+                return (
                 <motion.div
                   key={photo.src}
-                  className={`relative rounded-2xl overflow-hidden group ${"tall" in photo && photo.tall ? "row-span-2" : ""} ${"wide" in photo && photo.wide ? "col-span-2" : ""}`}
+                  className={`relative rounded-2xl overflow-hidden group ${colSpan} ${rowSpan}`}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={inView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ duration: 0.5, delay: i * 0.07 }}
@@ -39,6 +45,7 @@ export default function YunnanGallery() {
                     alt={photo.label}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    style={"objPos" in photo && photo.objPos ? { objectPosition: photo.objPos } : undefined}
                     sizes="(max-width: 768px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -46,7 +53,8 @@ export default function YunnanGallery() {
                     {photo.label}
                   </span>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         ))}

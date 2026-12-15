@@ -14,7 +14,7 @@ export default function ContactForm({ tripLabel = "Китай" }: { tripLabel?: 
             Оставьте <span className="gradient-text">заявку</span>
           </h2>
           <p className="text-[#f5f0e8]/50 leading-relaxed">
-            Напишите свои контакты — я свяжусь с вами в течение дня и отвечу на все вопросы.
+            Напишите свои контакты — мы свяжемся с вами в течение дня и ответим на все вопросы.
           </p>
         </div>
 

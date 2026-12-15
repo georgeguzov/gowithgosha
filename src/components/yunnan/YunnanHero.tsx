@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
-import { yunnan } from "@/lib/yunnan";
+import { yunnan, yunnanPriceLabel } from "@/lib/yunnan";
 
 function LandscapeBackground() {
   return (
@@ -92,6 +92,26 @@ export default function YunnanHero() {
             Смотреть программу ↓
           </a>
         </motion.div>
+
+        {(yunnan.priceFrom || yunnan.seats) && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.9 }}
+            className="mt-4 text-sm text-[#f5f0e8]/40 flex items-center justify-center gap-3 flex-wrap"
+          >
+            {yunnan.priceFrom && (
+              <span>{yunnanPriceLabel}</span>
+            )}
+            {yunnan.priceFrom && yunnan.seats && <span>·</span>}
+            {yunnan.seats && (
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-pulse" />
+                осталось {yunnan.seats.left} из {yunnan.seats.total} мест
+              </span>
+            )}
+          </motion.p>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}

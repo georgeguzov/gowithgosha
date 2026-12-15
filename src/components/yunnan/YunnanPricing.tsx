@@ -130,30 +130,15 @@ export default function YunnanPricing() {
           </div>
         </div>
 
-        <motion.div
-          initial={{ y: 30 }}
-          animate={inView ? { y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="text-center mb-10"
-        >
-          <a
-            href="#contact"
-            className="group relative inline-flex px-10 py-5 bg-[#c8102e] rounded-full text-white font-semibold text-lg overflow-hidden transition-transform duration-300 hover:scale-105 animate-pulse-glow"
-          >
-            <span className="relative z-10">Забронировать место →</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#c8102e] to-[#ff3355] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </a>
-        </motion.div>
-
-        {/* Yulia card */}
+        {/* Yulia card — trust signal before the CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.65 }}
-          className="glass rounded-3xl p-7 flex flex-col sm:flex-row gap-6 items-center sm:items-start"
+          transition={{ duration: 0.7, delay: 0.5 }}
+          className="glass rounded-3xl p-7 flex flex-col sm:flex-row gap-6 items-center sm:items-start mb-8"
         >
           <div className="relative w-20 h-20 rounded-full overflow-hidden shrink-0 ring-2 ring-[#d4a843]/40">
-            <Image src="/юля.jpg" alt="Юля" fill className="object-cover object-top" sizes="80px" />
+            <Image src="/юля.jpg" alt="Юля" fill className="object-cover" style={{ objectPosition: "center 45%" }} sizes="80px" />
           </div>
           <div className="text-center sm:text-left">
             <p className="text-xs text-[#c8102e] uppercase tracking-widest font-semibold mb-1">Турлидер</p>
@@ -171,6 +156,27 @@ export default function YunnanPricing() {
               ))}
             </div>
           </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ y: 30 }}
+          animate={inView ? { y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.65 }}
+          className="text-center"
+        >
+          <a
+            href="#contact"
+            className="group relative inline-flex px-10 py-5 bg-[#c8102e] rounded-full text-white font-semibold text-lg overflow-hidden transition-transform duration-300 hover:scale-105 animate-pulse-glow"
+          >
+            <span className="relative z-10">Забронировать место →</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#c8102e] to-[#ff3355] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          </a>
+          {yunnan.seats && (
+            <p className="mt-3 text-sm text-[#f5f0e8]/40 flex items-center justify-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c8102e] animate-pulse" />
+              Осталось {yunnan.seats.left} из {yunnan.seats.total} мест
+            </p>
+          )}
         </motion.div>
       </div>
     </section>

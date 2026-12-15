@@ -8,7 +8,7 @@ type State = "idle" | "loading" | "success" | "error";
 // Форма заявки → /api/contact → Telegram. tripLabel попадает в заголовок сообщения.
 export default function LeadForm({
   tripLabel,
-  successText = "Я свяжусь с вами в ближайшее время.",
+  successText = "Мы свяжемся с вами в ближайшее время.",
 }: {
   tripLabel: string;
   successText?: string;
@@ -121,7 +121,7 @@ export default function LeadForm({
               <button
                 type="submit"
                 disabled={state === "loading"}
-                className="w-full glass-red py-4 rounded-xl font-semibold text-[#f5f0e8] hover:bg-[#c8102e]/20 transition-[background-color,opacity] duration-300 disabled:opacity-50"
+                className="w-full bg-[#c8102e] hover:bg-[#e01535] active:bg-[#a00c24] py-4 rounded-xl font-semibold text-white transition-[background-color,opacity] duration-200 disabled:opacity-50"
               >
                 {state === "loading" ? "Отправляем..." : "Отправить заявку →"}
               </button>

@@ -12,6 +12,7 @@ import TripStory from "@/components/TripStory";
 import Preparation from "@/components/Preparation";
 import FAQ from "@/components/FAQ";
 import ContactForm from "@/components/ContactForm";
+import StickyBookingBar from "@/components/StickyBookingBar";
 import Footer from "@/components/Footer";
 import { yunnan, yunnanDays, yunnanFaqs, yunnanMap } from "@/lib/yunnan";
 
@@ -40,19 +41,20 @@ export default function YunnanPage() {
         </Link>
       </div>
 
+      <StickyBookingBar />
       <YunnanHero />
       <Ticker />
       <YunnanAbout />
       <YunnanGallery />
       <Program days={yunnanDays} />
       <TripMap data={yunnanMap} />
+      <Guide />
+      <YuliaGuide />
+      <TripStory />
       <YunnanPricing />
       <FAQ faqs={yunnanFaqs} />
       <ContactForm tripLabel="Юньнань" />
       <Preparation />
-      <Guide />
-      <YuliaGuide />
-      <TripStory />
       <Footer route={yunnan.route} dates={yunnan.dates} />
     </main>
   );

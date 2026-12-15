@@ -82,7 +82,7 @@ export default function YuliaGuide() {
 
               {/* Avatar */}
               <div className="absolute inset-8 rounded-full overflow-hidden neon-border">
-                <Image src="/юля.jpg" alt="Юля" fill className="object-cover object-top" sizes="240px" />
+                <Image src="/юля.jpg" alt="Юля" fill className="object-cover" style={{ objectPosition: "center 45%" }} sizes="240px" />
               </div>
 
               {/* Badge */}

@@ -21,7 +21,7 @@ export const yunnanGallery = [
     title: "Куньмин",
     days: "день 1",
     photos: [
-      { src: "/IMG_1213.PNG", label: "Парк Цуйху, Куньмин", wide: true },
+      { src: "/IMG_1213.PNG", label: "Парк Цуйху, Куньмин" },
     ],
   },
   {
@@ -41,7 +41,7 @@ export const yunnanGallery = [
     photos: [
       { src: "/IMG_1210.JPG", label: "Рассвет над террасами", tall: true },
       { src: "/IMG_1211.JPG", label: "Аэрофото, Юаньян" },
-      { src: "/IMG_1212.JPG", label: "Закат над террасами" },
+      { src: "/IMG_1212.JPG", label: "Закат над террасами", objPos: "top" },
       { src: "/IMG_1203.PNG", label: "Деревня в террасах" },
       { src: "/IMG_1204.PNG", label: "Зимние террасы" },
       { src: "/IMG_1205.PNG", label: "Летние террасы" },
